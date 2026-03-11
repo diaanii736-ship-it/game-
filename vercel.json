@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "env": {
+    "DB_HOST": "@db_host",
+    "DB_PORT": "@db_port",
+    "DB_NAME": "@db_name",
+    "DB_USER": "@db_user",
+    "DB_PASSWORD": "@db_password",
+    "REDIS_HOST": "@redis_host",
+    "REDIS_PORT": "@redis_port",
+    "RABBITMQ_URL": "@rabbitmq_url",
+    "JWT_SECRET": "@jwt_secret",
+    "PORT": "5000",
+    "FRONTEND_URL": "@frontend_url",
+    "ADMIN_URL": "@admin_url",
+    "QRIS_URL": "@qris_url",
+    "NODE_ENV": "production"
+  },
+  "projects": {
+    "frontend": {
+      "root": "frontend",
+      "builds": [
+        {
+          "src": "package.json",
+          "use": "@vercel/static-build",
+          "config": {
+            "distDir": "build"
+          }
+        }
+      ],
+      "env": {
+        "REACT_APP_API_URL": "@api_url"
+      }
+    },
+    "admin": {
+      "root": "admin",
+      "builds": [
+        {
+          "src": "package.json",
+          "use": "@vercel/static-build",
+          "config": {
+            "distDir": "build"
+          }
+        }
+      ],
+      "env": {
+        "REACT_APP_API_URL": "@api_url"
+      }
+    },
+    "backend": {
+      "root": "backend",
+      "builds": [
+        {
+          "src": "src/server.js",
+          "use": "@vercel/node"
+        }
+      ]
+    }
+  }
+}
